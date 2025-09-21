@@ -1,0 +1,18 @@
+<odoo>
+    <record id="inherit_partner_form_view" model="ir.ui.view">
+        <field name="name">inherit.partner.form.view</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="is_student" string="Is Student"/>
+            </xpath>
+            <xpath expr="//field[@name='is_student']" position="after">
+                <field name="is_trainer" string="Is Trainer"/>
+            </xpath>
+            <xpath expr="//field[@name='is_trainer']" position="after">
+                <field name="is_school" string="Is School"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

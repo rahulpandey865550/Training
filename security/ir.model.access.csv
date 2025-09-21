@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_training_session_admin,training.session,model_training_session,base.group_system,1,1,1,0
+access_training_session_trainer,training.session,model_training_session,students.group_trainer,1,1,0,0
+
+
+access_trainee_attendance_admin,trainee.attendance,model_trainee_attendance,base.group_system,1,1,0,0
+access_trainee_attendance_admin,trainee.attendance,model_trainee_attendance,students.group_trainer,1,1,0,0

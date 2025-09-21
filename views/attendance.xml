@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--    list view-->
+    <record id="trainee_attendance_list_view" model="ir.ui.view">
+        <field name="name">trainee.attendance.list.view</field>
+        <field name="model">trainee.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="session_id"/>
+                <field name="student_id"/>
+                <field name="pre_abs"/>
+            </list>
+        </field>
+    </record>
+    <!--    form view-->
+    <record id="trainee_attendance_form_view" model="ir.ui.view">
+        <field name="name">trainee.attendance.form.view</field>
+        <field name="model">trainee.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="session_id"/>
+                        <field name="student_id"/>
+                        <field name="pre_abs"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    action-->
+    <record id="trainee_attendance_action" model="ir.actions.act_window">
+        <field name="name">Attendance View</field>
+        <field name="res_model">trainee.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+<!--        main menu-->
+        <menuitem id="student_menu"
+                  name="Training"
+                  sequence="1"/>
+<!--        session submenu-->
+        <menuitem id="session_menu"
+                  name="Session"
+                  parent="student_menu"
+                  action="training_session_action"/>
+<!--        attendance submenu-->
+         <menuitem id="attendance_menu"
+                  name="Attendance"
+                  parent="student_menu"
+                  action="trainee_attendance_action"/>
+    </data>
+</odoo>

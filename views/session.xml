@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--    list view-->
+    <record id="training_session_list_view" model="ir.ui.view">
+        <field name="name">training.session.list.view</field>
+        <field name="model">training.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+    <!--    form view-->
+    <record id="training_session_form_view" model="ir.ui.view">
+        <field name="name">training.session.form.view</field>
+        <field name="model">training.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="start_session" string="Start Session" type="object" class="btn-primary"/>
+                    <button name="complete_session" string="End Session" type="object" class="btn-primary"/>
+                    <button name="cancel_session" string="Cancel Session" type="object" class="btn-primary"/>
+                    <button name="%(action_report_training_session)d" type="action" string="Print Report" class="btn-secondary"/>
+                    <field name="stage" widget="statusbar"/>
+                </header>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_attendances"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-users">
+                        <field name="attendance_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="trainer_id"/>
+                        <field name="student_ids" widget="many2many_tag"/>
+<!--                        <field name="attendance_count"/>-->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!--    action-->
+    <record id="training_session_action" model="ir.actions.act_window">
+        <field name="name">Session View</field>
+        <field name="res_model">training.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
